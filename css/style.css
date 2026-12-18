@@ -227,6 +227,36 @@ input[type='file'] {
     pointer-events: none;
 }
 
+/* 摄像头没开成：面板不隐藏，说明原因并给一个重试入口 */
+#webcam-wrapper.cam-off {
+    background: rgba(10, 6, 32, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#webcam-wrapper.cam-off #webcam,
+#webcam-wrapper.cam-off #debug-info {
+    display: none;
+}
+
+#cam-retry {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 7px 14px;
+    font: 500 12px/1 "Cinzel", serif;
+    letter-spacing: 0.06em;
+    color: #14102c;
+    background: linear-gradient(92deg, #ded3ff, #f7f5ff 45%, #b9a8ff 80%);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#cam-retry:hover { filter: brightness(1.08); }
 .debug-visible #debug-info {
     display: block;
 }
@@ -280,6 +310,12 @@ input[type='file'] {
     #status-info {
         font-size: 8px;
         padding: 1px 3px;
+    }
+
+    #cam-retry {
+        font-size: 9px;
+        padding: 4px 8px;
+        letter-spacing: 0;
     }
 }
 
