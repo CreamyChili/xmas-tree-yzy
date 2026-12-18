@@ -6,13 +6,14 @@
  * 放在 init() 里且没有兜底，模型下载一失败就永远停在 loading 界面。
  */
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
-import { CONFIG, STATE } from './config.js?v=5';
-import { particleSystem } from './particle.js?v=5';
-import { setStatus, setDebug } from './ui.js?v=5';
+import { CONFIG, STATE } from './config.js?v=6';
+import { particleSystem } from './particle.js?v=6';
+import { setStatus, setDebug } from './ui.js?v=6';
 
 const WASM_PATH = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm';
-const MODEL_PATH =
-    'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+// 模型放在本站：原来吃 storage.googleapis.com，国内网络经常连不上，
+// 表现就是「手势一直不出现」。现在跟页面同一个域名，走 GitHub Pages。
+const MODEL_PATH = './models/hand_landmarker.task';
 
 const MODE_LABEL = {
     TREE: '握拳 · 聚成树',
