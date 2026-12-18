@@ -2,10 +2,10 @@
  * 照片：加载、做成金框拍立得、沿树身螺旋排布。
  */
 import * as THREE from 'three';
-import { CONFIG } from './config.js?v=2';
-import { mainGroup, camera } from './scene.js?v=2';
-import { Particle, particleSystem } from './particle.js?v=2';
-import { createPlaceholderTexture, createGlowTexture } from './utils.js?v=2';
+import { CONFIG } from './config.js?v=3';
+import { mainGroup, camera } from './scene.js?v=3';
+import { Particle, particleSystem } from './particle.js?v=3';
+import { createPlaceholderTexture, createGlowTexture } from './utils.js?v=3';
 
 /**
  * 黄金角。照片沿螺旋排布时只按高度算角度会退化：
@@ -62,7 +62,7 @@ function visibleHalfWidth() {
 /** 屏越窄，照片排得越靠里，也跟着缩一点，保证整张都在画面里 */
 function photoRadiusLimit() {
     const halfW = visibleHalfWidth();
-    return Math.max(3.2, Math.min(11.5, halfW * 0.8));
+    return Math.max(3.2, Math.min(11.5, halfW * 0.78));
 }
 
 function photoScale() {
@@ -191,7 +191,9 @@ export function updatePhotoLayout() {
     const h = fullH * 0.9;
     const stepY = h / photos.length;
     const maxR = photoRadiusLimit();
-    const scale = photoScale();
+    // 照片少（比如十二三张）时适当放大一点，别让树看着空
+    const densityBoost = Math.min(1.45, Math.sqrt(28 / photos.length));
+    const scale = photoScale() * densityBoost;
 
     photos.forEach((p, i) => {
         const y = -h / 2 + stepY * i + stepY / 2;
