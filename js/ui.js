@@ -1,11 +1,11 @@
 /**
  * 界面：加载遮罩、上传按钮、首次引导、保存图片、快捷键、状态条。
  */
-import { STATE } from './config.js?v=3';
-import { handleImageUpload } from './photos.js?v=3';
-import { saveImage } from './capture.js?v=3';
-import { isDemoMode } from './demo.js?v=3';
-import { playLetterCue } from './audio.js?v=3';
+import { STATE } from './config.js?v=4';
+import { handleImageUpload } from './photos.js?v=4';
+import { saveImage } from './capture.js?v=4';
+import { isDemoMode } from './demo.js?v=4';
+import { playLetterCue } from './audio.js?v=4';
 
 const SEEN_KEY = 'grand-luxury-tree:onboarded';
 
@@ -44,6 +44,18 @@ export function initUI() {
     document.getElementById('onboarding-close').addEventListener('click', () => toggleOnboarding(false));
 
     window.addEventListener('keydown', onKeyDown);
+
+    // 摄像头没开成时，面板上留一个按钮：这一下点击本身就是 iOS 需要的用户手势
+    // （ui.js 不直接引 gestures.js，避免和它形成循环依赖，用事件交给 main.js 处理）
+    const camRetry = document.getElementById('cam-retry');
+    if (camRetry) {
+        camRetry.addEventListener('click', (e) => {
+            e.stopPropagation();
+            camRetry.hidden = true;
+            setStatus('正在开启摄像头…');
+            window.dispatchEvent(new CustomEvent('tree:cam-retry'));
+        });
+    }
 
     giftEl = document.getElementById('gift-intro');
     const giftBtn = document.getElementById('gift-start');
